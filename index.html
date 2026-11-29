@@ -645,7 +645,26 @@ window.addEventListener('DOMContentLoaded', function(){
       const hex = b64ToHex(b64);
       const dec = await CODEC.init(CE).decode(hex, hashed, SALT);
       if (dec.success){
-        document.open(); document.write(dec.decoded); document.close();
+        // ===== Site patch (2026-11-29) =====
+        // 1) Song changed from «بالأحلام» (ناصيف زيتون) to «أنا ضهرك» (بهاء سلطان).
+        // 2) Countdown numbers were transparent gradient-clipped text and came out
+        //    invisible on some phones, so they are now a solid bright color.
+        // Applied to the decrypted HTML so the encrypted payload stays untouched.
+        var PATCH_CSS = '<style id="site-patch-20261129">' +
+          '.cd-num{background-image:none!important;background-clip:border-box!important;' +
+          '-webkit-background-clip:border-box!important;color:#ffe9f4!important;' +
+          '-webkit-text-fill-color:#ffe9f4!important;' +
+          'text-shadow:0 0 16px rgba(255,143,184,.55),0 0 34px rgba(255,143,184,.28)!important;}' +
+          '.cd-label{color:#f3e2fb!important;}' +
+          '</style>';
+        var page = dec.decoded
+          .split('NofWNvNU6Gk').join('iWwA7AF7UOY')
+          .split('بالأحلام').join('أنا ضهرك')
+          .split('ناصيف زيتون').join('بهاء سلطان')
+          .split('https://open.spotify.com/track/2p6TxDI6Slpp69ZZxsCvqV').join('https://open.spotify.com/album/2WI1NyxwsgozJkKDXmeVVY')
+          .split('https://music.apple.com/us/song/bel-ahlam/1644864630').join('https://music.apple.com/eg/album/6833479695?i=6833479696')
+          .replace('</head>', PATCH_CSS + '</head>');
+        document.open(); document.write(page); document.close();
       } else {
         status(ERR); btn.disabled = false; pw.value = ''; pw.focus();
       }
