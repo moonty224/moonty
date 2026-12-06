@@ -645,8 +645,8 @@ window.addEventListener('DOMContentLoaded', function(){
       const hex = b64ToHex(b64);
       const dec = await CODEC.init(CE).decode(hex, hashed, SALT);
       if (dec.success){
-        // ===== Site patch (2026-11-29) =====
-        // 1) Song changed from «بالأحلام» (ناصيف زيتون) to «أنا ضهرك» (بهاء سلطان).
+        // ===== Site patch (2026-12-06) =====
+        // 1) Song changed from «بالأحلام» (ناصيف زيتون) to «تملي معاك» (عمرو دياب).
         // 2) Countdown numbers were transparent gradient-clipped text and came out
         //    invisible on some phones, so they are now a solid bright color.
         // Applied to the decrypted HTML so the encrypted payload stays untouched.
@@ -658,11 +658,11 @@ window.addEventListener('DOMContentLoaded', function(){
           '.cd-label{color:#f3e2fb!important;}' +
           '</style>';
         var page = dec.decoded
-          .split('NofWNvNU6Gk').join('iWwA7AF7UOY')
-          .split('بالأحلام').join('أنا ضهرك')
-          .split('ناصيف زيتون').join('بهاء سلطان')
-          .split('https://open.spotify.com/track/2p6TxDI6Slpp69ZZxsCvqV').join('https://open.spotify.com/album/2WI1NyxwsgozJkKDXmeVVY')
-          .split('https://music.apple.com/us/song/bel-ahlam/1644864630').join('https://music.apple.com/eg/album/6833479695?i=6833479696')
+          .split('NofWNvNU6Gk').join('EgmXTmj62ic')
+          .split('بالأحلام').join('تملي معاك')
+          .split('ناصيف زيتون').join('عمرو دياب')
+          .split('https://open.spotify.com/track/2p6TxDI6Slpp69ZZxsCvqV').join('https://open.spotify.com/track/6TYFcqqQVQPb3YsgfRhvqs')
+          .split('https://music.apple.com/us/song/bel-ahlam/1644864630').join('https://music.apple.com/eg/song/tamly-maak/880940097')
           .replace('</head>', PATCH_CSS + '</head>');
         document.open(); document.write(page); document.close();
       } else {
