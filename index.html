@@ -780,6 +780,8 @@ window.addEventListener('DOMContentLoaded', function(){
         var PETALS_HTML = '<div class="petals" aria-hidden="true">' + '<i></i>'.repeat(10) + '</div>';
         var page = dec.decoded
           .replace('<body>', '<body>' + PETALS_HTML)
+          .split("n.toLocaleString('ar-EG',{useGrouping:false})").join('String(n)')
+          .split("dEl.textContent='٠'; hEl.textContent='٠'; mEl.textContent='٠'; sEl.textContent='٠';").join("dEl.textContent='0'; hEl.textContent='0'; mEl.textContent='0'; sEl.textContent='0';")
           .split('NofWNvNU6Gk').join('EgmXTmj62ic')
           .split('بالأحلام').join('تملي معاك')
           .split('ناصيف زيتون').join('عمرو دياب')
