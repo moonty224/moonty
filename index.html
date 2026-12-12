@@ -657,13 +657,135 @@ window.addEventListener('DOMContentLoaded', function(){
           'text-shadow:0 0 16px rgba(255,143,184,.55),0 0 34px rgba(255,143,184,.28)!important;}' +
           '.cd-label{color:#f3e2fb!important;}' +
           '</style>';
+        // ===== Peony decoration (2026-12-12) =====
+        // 1) One peony bloom in each top corner, faded into the background.
+        // 2) A hairline petal divider between sections.
+        // 3) A very light peony wash behind the "كلامي ليكي" card.
+        // 4) Ten small petals drifting down the screen, CSS only.
+        // The three images are served from this same folder (corner-r.webp,
+        // corner-l.webp, petal-divider.svg). Applied here so the encrypted
+        // payload, the URL and the password stay untouched.
+        var PEONY_CSS = `<style id="peony-20261212">
+/* ===== Peony decoration (added 2026-12-12) ===== */
+/* A soft peony accent at the top corners, a hairline petal divider between
+   sections, and a very light peony wash behind the "كلامي ليكي" card. */
+
+.wrap{position:relative;}
+
+.wrap::before,
+.wrap::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  pointer-events:none;
+  background-repeat:no-repeat;
+  background-size:100% 100%;
+  filter:drop-shadow(0 10px 20px rgba(24,6,20,.32));
+}
+.wrap::before{
+  top:0;
+  right:0;
+  width:min(39vw,148px);
+  height:min(39vw,148px);
+  background-image:url(corner-r.webp);
+  background-position:100% 0;
+  opacity:.92;
+}
+.wrap::after{
+  top:120px;
+  left:0;
+  width:min(30vw,116px);
+  height:min(30vw,116px);
+  background-image:url(corner-l.webp);
+  background-position:0 0;
+  opacity:.45;
+}
+
+/* hairline divider with a small peony petal cluster, between sections */
+.wrap > section{position:relative;}
+.wrap > section + section::before{
+  content:"";
+  display:block;
+  width:100%;
+  max-width:430px;
+  height:34px;
+  margin:42px auto 0;
+  background-image:url(petal-divider.svg),linear-gradient(90deg,rgba(255,143,184,0) 0%,rgba(255,143,184,.45) 30%,rgba(217,160,232,.45) 70%,rgba(217,160,232,0) 100%);
+  background-repeat:no-repeat,no-repeat;
+  background-position:center center,center center;
+  background-size:34px 24px,100% 1px;
+}
+
+/* very light peony wash behind the quote card */
+.quote{position:relative;isolation:isolate;overflow:hidden;}
+.quote::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  right:-14px;
+  bottom:-26px;
+  width:186px;
+  height:186px;
+  background:url(corner-r.webp) 100% 100%/100% 100% no-repeat;
+  opacity:.32;
+  mix-blend-mode:screen;
+  -webkit-mask-image:radial-gradient(circle at 78% 78%,#000 0%,rgba(0,0,0,.55) 46%,rgba(0,0,0,0) 76%);
+  mask-image:radial-gradient(circle at 78% 78%,#000 0%,rgba(0,0,0,.55) 46%,rgba(0,0,0,0) 76%);
+  pointer-events:none;
+}
+
+/* ===== slowly falling peony petals (added 2026-12-12) ===== */
+/* Ten petals, one CSS animation each, transform only (no JS, no timers,
+   nothing repainted per frame). Hidden entirely for prefers-reduced-motion. */
+.petals{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;contain:strict;}
+.petals i{
+  position:absolute;
+  top:0;
+  width:13px;height:13px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23ffe3ef'/><stop offset='1' stop-color='%23ff9dc4'/></linearGradient></defs><path d='M12 2C17.2 7.2 18.6 15.2 12 22C5.4 15.2 6.8 7.2 12 2Z' fill='url(%23g)'/></svg>") center/contain no-repeat;
+  opacity:var(--o,.6);
+  will-change:transform;
+  animation:petalFall var(--t,20s) linear infinite;
+  animation-delay:calc(var(--d,0s) - var(--shift,0s));
+}
+@keyframes petalFall2{
+  0%{transform:translate3d(0,-9vh,0) rotate(20deg);}
+  20%{transform:translate3d(-18px,16vh,0) rotate(-40deg);}
+  45%{transform:translate3d(14px,44vh,0) rotate(60deg);}
+  70%{transform:translate3d(-16px,74vh,0) rotate(150deg);}
+  100%{transform:translate3d(10px,110vh,0) rotate(240deg);}
+}
+@keyframes petalFall{
+  0%{transform:translate3d(0,-9vh,0) rotate(0deg);}
+  25%{transform:translate3d(16px,20vh,0) rotate(80deg);}
+  50%{transform:translate3d(-12px,50vh,0) rotate(170deg);}
+  75%{transform:translate3d(14px,78vh,0) rotate(260deg);}
+  100%{transform:translate3d(-4px,110vh,0) rotate(350deg);}
+}
+.petals i:nth-child(1){left:4%;--t:19s;--d:-2s;--o:.55;width:12px;height:12px;}
+.petals i:nth-child(2){left:15%;--t:24s;--d:-13s;--o:.45;width:10px;height:10px;}
+.petals i:nth-child(3){left:26%;--t:21s;--d:-7s;--o:.65;width:14px;height:14px;}
+.petals i:nth-child(4){left:37%;--t:26s;--d:-18s;--o:.4;width:10px;height:10px;}
+.petals i:nth-child(5){left:47%;--t:18s;--d:-4s;--o:.6;width:13px;height:13px;}
+.petals i:nth-child(6){left:57%;--t:23s;--d:-15s;--o:.5;width:11px;height:11px;}
+.petals i:nth-child(7){left:67%;--t:20s;--d:-9s;--o:.7;width:14px;height:14px;}
+.petals i:nth-child(8){left:76%;--t:25s;--d:-21s;--o:.42;width:10px;height:10px;}
+.petals i:nth-child(9){left:86%;--t:17s;--d:-6s;--o:.6;width:12px;height:12px;}
+.petals i:nth-child(10){left:95%;--t:22s;--d:-11s;--o:.5;width:13px;height:13px;}
+.petals i:nth-child(even){animation-name:petalFall2;}
+@media (prefers-reduced-motion:reduce){
+  .petals{display:none;}
+}
+</style>`;
+        var PETALS_HTML = '<div class="petals" aria-hidden="true">' + '<i></i>'.repeat(10) + '</div>';
         var page = dec.decoded
+          .replace('<body>', '<body>' + PETALS_HTML)
           .split('NofWNvNU6Gk').join('EgmXTmj62ic')
           .split('بالأحلام').join('تملي معاك')
           .split('ناصيف زيتون').join('عمرو دياب')
           .split('https://open.spotify.com/track/2p6TxDI6Slpp69ZZxsCvqV').join('https://open.spotify.com/track/6TYFcqqQVQPb3YsgfRhvqs')
           .split('https://music.apple.com/us/song/bel-ahlam/1644864630').join('https://music.apple.com/eg/song/tamly-maak/880940097')
-          .replace('</head>', PATCH_CSS + '</head>');
+          .replace('</head>', PATCH_CSS + PEONY_CSS + '</head>');
         document.open(); document.write(page); document.close();
       } else {
         status(ERR); btn.disabled = false; pw.value = ''; pw.focus();
