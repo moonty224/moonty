@@ -595,14 +595,14 @@ exports.init = init;
 })());
 const SALT = "d687f125998f275279e6f532424420ea";
 const ERR = 'كلمة السر مش صح… جربي تاني يا مونتي';
-const PNAMES = ['payload-1.b64','payload-2.b64','payload-3.b64','payload-4.b64','payload-5.b64'];
-const TOTAL = 25570604;
+const PNAMES = ['core.bin'];
+const TOTAL = 203920;
 function status(t){ const el = document.getElementById('dl'); if (el) el.textContent = t; }
-function b64ToHex(b64){
-  const bin = atob(b64); const parts = [];
-  for (let i = 0; i < bin.length; i += 65536){
-    const c = bin.slice(i, i + 65536); let s = '';
-    for (let j = 0; j < c.length; j++) s += c.charCodeAt(j).toString(16).padStart(2, '0');
+function bytesToHex(bytes){
+  const parts = [];
+  for (let i = 0; i < bytes.length; i += 65536){
+    const end = Math.min(i + 65536, bytes.length); let s = '';
+    for (let j = i; j < end; j++) s += bytes[j].toString(16).padStart(2, '0');
     parts.push(s);
   }
   return parts.join('');
@@ -638,11 +638,11 @@ window.addEventListener('DOMContentLoaded', function(){
     btn.disabled = true; status('بيفك التشفير…');
     try {
       const hashed = await CE.hashPassword(pw.value, SALT);
+      try{window.__mk = hashed;}catch(e){}
       status('بيحمّل المفاجأة…');
       const all = await fetchAll();
       status('بيجهّز المفاجأة…');
-      const b64 = new TextDecoder().decode(all);
-      const hex = b64ToHex(b64);
+      const hex = bytesToHex(all);
       const dec = await CODEC.init(CE).decode(hex, hashed, SALT);
       if (dec.success){
         // ===== Site patch (2026-12-06) =====
@@ -778,26 +778,6 @@ window.addEventListener('DOMContentLoaded', function(){
 }
 </style>`;
         var PETALS_HTML = '<div class="petals" aria-hidden="true">' + '<i></i>'.repeat(10) + '</div>';
-        var VD_JS = "<scr"+"ipt>(function(){" +
-          "var SRC='moment-3f7a9c.mp4',POS='moment-3f7a9c.jpg';" +
-          "function vp(){try{" +
-          "if(document.querySelector('.vph'))return;" +
-          "var ph=document.querySelector('.photos');if(!ph)return;" +
-          "var im=[].slice.call(ph.children).filter(function(e){return e.tagName==='IMG'&&e.className.indexOf('ph-img')>=0;});" +
-          "var t=im[2];if(!t)return;" +
-          "var d=document.createElement('div');d.className='vid vph';d.style.aspectRatio='720 / 1280';" +
-          "var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;" +
-          "v.setAttribute('playsinline','');v.setAttribute('muted','');v.setAttribute('loop','');" +
-          "v.preload='none';v.poster=POS;v.src=SRC;v.setAttribute('aria-label','\u0645\u0642\u0637\u0639 \u0642\u0635\u064a\u0631 \u0644\u064a\u0646\u0627');" +
-          "d.appendChild(v);t.parentNode.replaceChild(d,t);" +
-          "var rm=false;try{rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}" +
-          "v.addEventListener('click',function(){if(v.paused){v.play().catch(function(){});}else{v.pause();}});" +
-          "if(!rm&&'IntersectionObserver' in window){" +
-          "var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){v.play().catch(function(){});}else{v.pause();}});},{threshold:0.35});io.observe(v);" +
-          "}" +
-          "}catch(e){}}" +
-          "if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',vp);}else{setTimeout(vp,0);}" +
-          "})();<"+"/scr"+"ipt>";
         var page = dec.decoded
           .replace('<body>', '<body>' + PETALS_HTML)
           .split("n.toLocaleString('ar-EG',{useGrouping:false})").join('String(n)')
@@ -807,7 +787,7 @@ window.addEventListener('DOMContentLoaded', function(){
           .split('ناصيف زيتون').join('عمرو دياب')
           .split('https://open.spotify.com/track/2p6TxDI6Slpp69ZZxsCvqV').join('https://open.spotify.com/track/6TYFcqqQVQPb3YsgfRhvqs')
           .split('https://music.apple.com/us/song/bel-ahlam/1644864630').join('https://music.apple.com/eg/song/tamly-maak/880940097')
-          .replace('</head>', PATCH_CSS + PEONY_CSS + VD_JS + '</head>');
+          .replace('</head>', PATCH_CSS + PEONY_CSS + '</head>');
         document.open(); document.write(page); document.close();
       } else {
         status(ERR); btn.disabled = false; pw.value = ''; pw.focus();
