@@ -1,5 +1,11 @@
 # Revert points
 
+## 00. Back to the site before the empty slots were cleared
+
+That is commit `8d96999`, tagged `pre-notes-8d96999` (the slots still carried the notes to him).
+
+    git push --force origin pre-notes-8d96999:main
+
 ## 0. Back to the site before the pre-birthday order, his new line and the page counter
 
 That is commit `29f5c66`, tagged `pre-flow-29f5c66`.
