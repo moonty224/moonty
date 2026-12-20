@@ -1,5 +1,11 @@
 # Revert points
 
+## 0. Back to the site before the pre-birthday order, his new line and the page counter
+
+That is commit `29f5c66`, tagged `pre-flow-29f5c66`.
+
+    git push --force origin pre-flow-29f5c66:main
+
 ## 1. Back to the site before the countdown split and the photo slider fix
 
 That is commit `ec92731`, tagged `pre-gate-ec92731`: the sequence for everyone, no envelope/page split, three photos that did not move.
