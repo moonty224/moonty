@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html class="staticrypt-html">
+    <head>
+        <meta charset="utf-8" />
+        <title>مونتي</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <!-- do not cache this page -->
+        <meta http-equiv="cache-control" content="max-age=0" />
+        <meta http-equiv="cache-control" content="no-cache" />
+        <meta http-equiv="expires" content="0" />
+        <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
+        <meta http-equiv="pragma" content="no-cache" />
+
+        <style>
+            .staticrypt-hr {
+                margin-top: 20px;
+                margin-bottom: 20px;
+                border: 0;
+                border-top: 1px solid #eee;
+            }
+
+            .staticrypt-page {
+                width: 360px;
+                padding: 8% 0 0;
+                margin: auto;
+                box-sizing: border-box;
+            }
+
+            .staticrypt-form {
+                position: relative;
+                z-index: 1;
+                background: #ffffff;
+                max-width: 360px;
+                margin: 0 auto 100px;
+                padding: 45px;
+                text-align: center;
+                box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2), 0 5px 5px 0 rgba(0, 0, 0, 0.24);
+            }
+
+            .staticrypt-form input[type="password"],
+            input[type="text"] {
+                background: inherit;
+                border: 0;
+                box-sizing: border-box; /* This ensures padding is included in the total width */
+                font-size: 14px;
+                outline: 0;
+                padding: 15px 30px 15px 15px; /* Adjust the padding to ensure there is space for the icon */
+                width: 100%;
+            }
+
+            .staticrypt-password-container {
+                position: relative;
+                outline: 0;
+                background: #f2f2f2;
+                width: 100%;
+                border: 0;
+                margin: 0 0 15px;
+                box-sizing: border-box;
+            }
+
+            .staticrypt-toggle-password-visibility {
+                cursor: pointer;
+                height: 20px;
+                opacity: 60%;
+                padding: 13px;
+                position: absolute;
+                right: 0;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 20px;
+            }
+
+            .staticrypt-form .staticrypt-decrypt-button {
+                text-transform: uppercase;
+                outline: 0;
+                background: #ff6b9d;
+                width: 100%;
+                border: 0;
+                padding: 15px;
+                color: #ffffff;
+                font-size: 14px;
+                cursor: pointer;
+            }
+
+            .staticrypt-form .staticrypt-decrypt-button:hover,
+            .staticrypt-form .staticrypt-decrypt-button:active,
+            .staticrypt-form .staticrypt-decrypt-button:focus {
+                background: #ff6b9d;
+                filter: brightness(92%);
+            }
+
+            .staticrypt-html {
+                height: 100%;
+            }
+
+            .staticrypt-body {
+                height: 100%;
+                margin: 0;
+            }
+
+            .staticrypt-content {
+                height: 100%;
+                margin-bottom: 1em;
+                background: linear-gradient(160deg,#4c2343 0%,#74396a 45%,#8f4e79 100%);
+                font-family: "Arial", sans-serif;
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+
+            .staticrypt-instructions {
+                margin-top: -1em;
+                margin-bottom: 1em;
+            }
+
+            .staticrypt-title {
+                font-size: 1.5em;
+            }
+
+            label.staticrypt-remember {
+                display: flex;
+                align-items: center;
+                margin-bottom: 1em;
+            }
+
+            .staticrypt-remember input[type="checkbox"] {
+                transform: scale(1.5);
+                margin-right: 1em;
+            }
+
+            .hidden {
+                display: none !important;
+            }
+
+            .staticrypt-spinner-container {
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .staticrypt-spinner {
+                display: inline-block;
+                width: 2rem;
+                height: 2rem;
+                vertical-align: text-bottom;
+                border: 0.25em solid gray;
+                border-right-color: transparent;
+                border-radius: 50%;
+                -webkit-animation: spinner-border 0.75s linear infinite;
+                animation: spinner-border 0.75s linear infinite;
+                animation-duration: 0.75s;
+                animation-timing-function: linear;
+                animation-delay: 0s;
+                animation-iteration-count: infinite;
+                animation-direction: normal;
+                animation-fill-mode: none;
+                animation-play-state: running;
+                animation-name: spinner-border;
+            }
+
+            @keyframes spinner-border {
+                100% {
+                    transform: rotate(360deg);
+                }
+            }
+
+            @media screen and (-webkit-min-device-pixel-ratio: 0) {
+                .staticrypt-form input[type="password"],
+                input[type="text"] {
+                    font-size: 16px;
+                }
+            }
+        
+
+/* ===== gate B: cinematic ===== */
+.staticrypt-body{background:#1b0619;}
+.staticrypt-content{
+  font-family:'Tajawal',Arial,sans-serif !important;
+  min-height:100vh;min-height:100dvh;height:auto;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding:0 22px 86px;box-sizing:border-box;position:relative;overflow:hidden;
+  background:#1e071c;
+}
+.gate-photo{position:absolute;inset:0;background:url('corner-r.webp') no-repeat center -4% / 170% auto;filter:saturate(.92) brightness(.94);}
+.gate-photo::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg, rgba(27,6,25,.44) 0%, rgba(27,6,25,.64) 30%, rgba(27,6,25,.92) 56%, #1b0619 82%);}
+.gate-glow{position:absolute;left:50%;bottom:26%;width:420px;height:420px;margin-left:-210px;border-radius:50%;
+  background:radial-gradient(circle, rgba(255,143,184,.22) 0%, rgba(255,143,184,0) 68%);filter:blur(12px);}
+.staticrypt-page{width:100%;max-width:338px;position:relative;z-index:2;margin:0;padding:0;}
+.staticrypt-form{
+  background:transparent !important;border:0;border-radius:0;padding:0;margin:0;max-width:none;
+  box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+  color:#f7ecff;direction:rtl;text-align:center;
+}
+.staticrypt-form .staticrypt-title{
+  font-size:33px;font-weight:700;letter-spacing:.3px;margin:0;color:#ffe8f2;line-height:52px;
+  text-shadow:0 2px 26px rgba(255,120,170,.5);
+}
+.staticrypt-form .staticrypt-title::after{
+  content:"";display:inline-block;width:16px;height:16px;margin-inline-start:9px;vertical-align:middle;
+  background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="%23ff9cc2"/></svg>') no-repeat center/contain;opacity:.95;
+}
+.staticrypt-form .staticrypt-instructions p:not(.staticrypt-title){
+  font-size:15px;line-height:1.85;color:rgba(248,230,244,.8);margin:12px 0 0;
+  text-shadow:0 1px 14px rgba(0,0,0,.55);
+}
+.staticrypt-hr{display:none;}
+.staticrypt-password-container{
+  background:rgba(16,4,15,.5) !important;border:1px solid rgba(255,255,255,.16);border-radius:999px;
+  margin:28px 0 12px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:0 10px 30px -18px rgba(0,0,0,.9);
+  transition:border-color .22s ease, box-shadow .22s ease;
+}
+.staticrypt-password-container:focus-within{
+  border-color:rgba(255,143,184,.62);box-shadow:0 0 0 4px rgba(255,143,184,.12);
+}
+.staticrypt-form input[type="password"],.staticrypt-form input[type="text"]{
+  background:transparent;color:#ffeaf4;font-size:16px;letter-spacing:.15em;
+  padding:14px 58px 14px 22px;height:52px;box-sizing:border-box;
+}
+.staticrypt-form input::placeholder{color:rgba(240,220,238,.5);letter-spacing:0;}
+.staticrypt-toggle-password-visibility{right:18px;width:19px;height:19px;opacity:.45;filter:invert(1) brightness(1.8);}
+.staticrypt-form .staticrypt-decrypt-button{
+  width:100%;height:52px;border-radius:999px;border:0;
+  background:linear-gradient(180deg,#ffd6e6 0%,#ffa9c8 50%,#f887b4 100%);
+  color:#43122c;font-size:17px;font-weight:700;letter-spacing:.3px;text-transform:none;
+  box-shadow:0 18px 38px -18px rgba(255,110,160,.75), inset 0 1px 0 rgba(255,255,255,.6);
+  transition:transform .12s ease, filter .2s ease;
+}
+.staticrypt-form .staticrypt-decrypt-button:hover,.staticrypt-form .staticrypt-decrypt-button:focus{
+  background:linear-gradient(180deg,#ffdfeb 0%,#ffb6d1 50%,#fa93bb 100%);filter:none;
+}
+.staticrypt-form .staticrypt-decrypt-button:active{transform:translateY(1px);}
+#dl{color:rgba(255,200,218,.92) !important;font-size:13px !important;margin:14px 0 0 !important;}
+#dl:empty{display:none !important;}
+.staticrypt-spinner-container{background:#1b0619;}
+.staticrypt-spinner{border-color:rgba(255,143,184,.25);border-right-color:transparent;}
+@font-face{font-family:'GateTitle';src:url(data:font/woff2;base64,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) format('woff2');font-weight:700;font-display:block;}.staticrypt-form .staticrypt-title{font-family:'GateTitle',Tajawal,Arial,sans-serif !important;font-weight:700;font-size:44px;letter-spacing:0;line-height:52px;}
+</style>
+    </head>
+
+    <body class="staticrypt-body">
+        <div id="staticrypt_loading" class="staticrypt-spinner-container">
+            <div class="staticrypt-spinner"></div>
+        </div>
+
+        <div id="staticrypt_content" class="staticrypt-content hidden">
+            <div class="gate-deco" aria-hidden="true"><div class="gate-photo"></div><span class="gate-glow"></span></div>
+            <div class="staticrypt-page">
+                <div class="staticrypt-form">
+                    <div class="staticrypt-instructions">
+                        <p class="staticrypt-title">مونتي</p>
+                        <p>اكتبي كلمة السر عشان تشوفي المفاجأة</p>
+                    </div>
+
+                    <hr class="staticrypt-hr" />
+
+                    <form id="staticrypt-form" action="#" method="post">
+                        <div class="staticrypt-password-container">
+                            <input
+                                id="staticrypt-password"
+                                type="password"
+                                name="password"
+                                placeholder="كلمة السر"
+                                autofocus
+                            />
+
+                            <img
+                                class="staticrypt-toggle-password-visibility"
+                                alt="إظهار"
+                                title="إظهار"
+                                src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNTEyIj48IS0tIUZvbnQgQXdlc29tZSBGcmVlIDYuNS4yIGJ5IEBmb250YXdlc29tZSAtIGh0dHBzOi8vZm9udGF3ZXNvbWUuY29tIExpY2Vuc2UgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbS9saWNlbnNlL2ZyZWUgQ29weXJpZ2h0IDIwMjQgRm9udGljb25zLCBJbmMuLS0+PHBhdGggZD0iTTM4LjggNS4xQzI4LjQtMy4xIDEzLjMtMS4yIDUuMSA5LjJTLTEuMiAzNC43IDkuMiA0Mi45bDU5MiA0NjRjMTAuNCA4LjIgMjUuNSA2LjMgMzMuNy00LjFzNi4zLTI1LjUtNC4xLTMzLjdMNTI1LjYgMzg2LjdjMzkuNi00MC42IDY2LjQtODYuMSA3OS45LTExOC40YzMuMy03LjkgMy4zLTE2LjcgMC0yNC42Yy0xNC45LTM1LjctNDYuMi04Ny43LTkzLTEzMS4xQzQ2NS41IDY4LjggNDAwLjggMzIgMzIwIDMyYy02OC4yIDAtMTI1IDI2LjMtMTY5LjMgNjAuOEwzOC44IDUuMXpNMjIzLjEgMTQ5LjVDMjQ4LjYgMTI2LjIgMjgyLjcgMTEyIDMyMCAxMTJjNzkuNSAwIDE0NCA2NC41IDE0NCAxNDRjMCAyNC45LTYuMyA0OC4zLTE3LjQgNjguN0w0MDggMjk0LjVjOC40LTE5LjMgMTAuNi00MS40IDQuOC02My4zYy0xMS4xLTQxLjUtNDcuOC02OS40LTg4LjYtNzEuMWMtNS44LS4yLTkuMiA2LjEtNy40IDExLjdjMi4xIDYuNCAzLjMgMTMuMiAzLjMgMjAuM2MwIDEwLjItMi40IDE5LjgtNi42IDI4LjNsLTkwLjMtNzAuOHpNMzczIDM4OS45Yy0xNi40IDYuNS0zNC4zIDEwLjEtNTMgMTAuMWMtNzkuNSAwLTE0NC02NC41LTE0NC0xNDRjMC02LjkgLjUtMTMuNiAxLjQtMjAuMkw4My4xIDE2MS41QzYwLjMgMTkxLjIgNDQgMjIwLjggMzQuNSAyNDMuN2MtMy4zIDcuOS0zLjMgMTYuNyAwIDI0LjZjMTQuOSAzNS43IDQ2LjIgODcuNyA5MyAxMzEuMUMxNzQuNSA0NDMuMiAyMzkuMiA0ODAgMzIwIDQ4MGM0Ny44IDAgODkuOS0xMi45IDEyNi4yLTMyLjVMMzczIDM4OS45eiIvPjwvc3ZnPg=="
+                            />
+                        </div>
+
+                        <label id="staticrypt-remember-label" class="staticrypt-remember hidden">
+                            <input id="staticrypt-remember" type="checkbox" name="remember" />
+                            
+                        </label>
+
+                        <input type="submit" class="staticrypt-decrypt-button" value="افتحي ♥" />
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <script>
+const CE = ((function(){
+  const crypto = window.crypto;
+  const exports = {};
+  const { subtle } = crypto;
+
+const IV_BITS = 16 * 8;
+const HEX_BITS = 4;
+const ENCRYPTION_ALGO = "AES-CBC";
+
+/**
+ * Translates between utf8 encoded hexadecimal strings
+ * and Uint8Array bytes.
+ */
+const HexEncoder = {
+    /**
+     * hex string -> bytes
+     * @param {string} hexString
+     * @returns {Uint8Array}
+     */
+    parse: function (hexString) {
+        if (hexString.length % 2 !== 0) throw "Invalid hexString";
+        const arrayBuffer = new Uint8Array(hexString.length / 2);
+
+        for (let i = 0; i < hexString.length; i += 2) {
+            const byteValue = parseInt(hexString.substring(i, i + 2), 16);
+            if (isNaN(byteValue)) {
+                throw "Invalid hexString";
+            }
+            arrayBuffer[i / 2] = byteValue;
+        }
+        return arrayBuffer;
+    },
+
+    /**
+     * bytes -> hex string
+     * @param {Uint8Array} bytes
+     * @returns {string}
+     */
+    stringify: function (bytes) {
+        const hexBytes = [];
+
+        for (let i = 0; i < bytes.length; ++i) {
+            let byteString = bytes[i].toString(16);
+            if (byteString.length < 2) {
+                byteString = "0" + byteString;
+            }
+            hexBytes.push(byteString);
+        }
+        return hexBytes.join("");
+    },
+};
+
+/**
+ * Translates between utf8 strings and Uint8Array bytes.
+ */
+const UTF8Encoder = {
+    parse: function (str) {
+        return new TextEncoder().encode(str);
+    },
+
+    stringify: function (bytes) {
+        return new TextDecoder().decode(bytes);
+    },
+};
+
+/**
+ * Salt and encrypt a msg with a password.
+ */
+async function encrypt(msg, hashedPassword) {
+    // Must be 16 bytes, unpredictable, and preferably cryptographically random. However, it need not be secret.
+    // https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/encrypt#parameters
+    const iv = crypto.getRandomValues(new Uint8Array(IV_BITS / 8));
+
+    const key = await subtle.importKey("raw", HexEncoder.parse(hashedPassword), ENCRYPTION_ALGO, false, ["encrypt"]);
+
+    const encrypted = await subtle.encrypt(
+        {
+            name: ENCRYPTION_ALGO,
+            iv: iv,
+        },
+        key,
+        UTF8Encoder.parse(msg)
+    );
+
+    // iv will be 32 hex characters, we prepend it to the ciphertext for use in decryption
+    return HexEncoder.stringify(iv) + HexEncoder.stringify(new Uint8Array(encrypted));
+}
+exports.encrypt = encrypt;
+
+/**
+ * Decrypt a salted msg using a password.
+ *
+ * @param {string} encryptedMsg
+ * @param {string} hashedPassword
+ * @returns {Promise<string>}
+ */
+async function decrypt(encryptedMsg, hashedPassword) {
+    const ivLength = IV_BITS / HEX_BITS;
+    const iv = HexEncoder.parse(encryptedMsg.substring(0, ivLength));
+    const encrypted = encryptedMsg.substring(ivLength);
+
+    const key = await subtle.importKey("raw", HexEncoder.parse(hashedPassword), ENCRYPTION_ALGO, false, ["decrypt"]);
+
+    const outBuffer = await subtle.decrypt(
+        {
+            name: ENCRYPTION_ALGO,
+            iv: iv,
+        },
+        key,
+        HexEncoder.parse(encrypted)
+    );
+
+    return UTF8Encoder.stringify(new Uint8Array(outBuffer));
+}
+exports.decrypt = decrypt;
+
+/**
+ * Salt and hash the password so it can be stored in localStorage without opening a password reuse vulnerability.
+ *
+ * @param {string} password
+ * @param {string} salt
+ * @returns {Promise<string>}
+ */
+async function hashPassword(password, salt) {
+    // we hash the password in multiple steps, each adding more iterations. This is because we used to allow less
+    // iterations, so for backward compatibility reasons, we need to support going from that to more iterations.
+    let hashedPassword = await hashLegacyRound(password, salt);
+
+    hashedPassword = await hashSecondRound(hashedPassword, salt);
+
+    return hashThirdRound(hashedPassword, salt);
+}
+exports.hashPassword = hashPassword;
+
+/**
+ * This hashes the password with 1k iterations. This is a low number, we need this function to support backwards
+ * compatibility.
+ *
+ * @param {string} password
+ * @param {string} salt
+ * @returns {Promise<string>}
+ */
+function hashLegacyRound(password, salt) {
+    return pbkdf2(password, salt, 1000, "SHA-1");
+}
+exports.hashLegacyRound = hashLegacyRound;
+
+/**
+ * Add a second round of iterations. This is because we used to use 1k, so for backwards compatibility with
+ * remember-me/autodecrypt links, we need to support going from that to more iterations.
+ *
+ * @param hashedPassword
+ * @param salt
+ * @returns {Promise<string>}
+ */
+function hashSecondRound(hashedPassword, salt) {
+    return pbkdf2(hashedPassword, salt, 14000, "SHA-256");
+}
+exports.hashSecondRound = hashSecondRound;
+
+/**
+ * Add a third round of iterations to bring total number to 600k. This is because we used to use 1k, then 15k, so for
+ * backwards compatibility with remember-me/autodecrypt links, we need to support going from that to more iterations.
+ *
+ * @param hashedPassword
+ * @param salt
+ * @returns {Promise<string>}
+ */
+function hashThirdRound(hashedPassword, salt) {
+    return pbkdf2(hashedPassword, salt, 585000, "SHA-256");
+}
+exports.hashThirdRound = hashThirdRound;
+
+/**
+ * Salt and hash the password so it can be stored in localStorage without opening a password reuse vulnerability.
+ *
+ * @param {string} password
+ * @param {string} salt
+ * @param {int} iterations
+ * @param {string} hashAlgorithm
+ * @returns {Promise<string>}
+ */
+async function pbkdf2(password, salt, iterations, hashAlgorithm) {
+    const key = await subtle.importKey("raw", UTF8Encoder.parse(password), "PBKDF2", false, ["deriveBits"]);
+
+    const keyBytes = await subtle.deriveBits(
+        {
+            name: "PBKDF2",
+            hash: hashAlgorithm,
+            iterations,
+            salt: UTF8Encoder.parse(salt),
+        },
+        key,
+        256
+    );
+
+    return HexEncoder.stringify(new Uint8Array(keyBytes));
+}
+
+function generateRandomSalt() {
+    const bytes = crypto.getRandomValues(new Uint8Array(128 / 8));
+
+    return HexEncoder.stringify(new Uint8Array(bytes));
+}
+exports.generateRandomSalt = generateRandomSalt;
+
+async function signMessage(hashedPassword, message) {
+    const key = await subtle.importKey(
+        "raw",
+        HexEncoder.parse(hashedPassword),
+        {
+            name: "HMAC",
+            hash: "SHA-256",
+        },
+        false,
+        ["sign"]
+    );
+    const signature = await subtle.sign("HMAC", key, UTF8Encoder.parse(message));
+
+    return HexEncoder.stringify(new Uint8Array(signature));
+}
+exports.signMessage = signMessage;
+
+function getRandomAlphanum() {
+    const possibleCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+
+    let byteArray;
+    let parsedInt;
+
+    // Keep generating new random bytes until we get a value that falls
+    // within a range that can be evenly divided by possibleCharacters.length
+    do {
+        byteArray = crypto.getRandomValues(new Uint8Array(1));
+        // extract the lowest byte to get an int from 0 to 255 (probably unnecessary, since we're only generating 1 byte)
+        parsedInt = byteArray[0] & 0xff;
+    } while (parsedInt >= 256 - (256 % possibleCharacters.length));
+
+    // Take the modulo of the parsed integer to get a random number between 0 and totalLength - 1
+    const randomIndex = parsedInt % possibleCharacters.length;
+
+    return possibleCharacters[randomIndex];
+}
+
+/**
+ * Generate a random string of a given length.
+ *
+ * @param {int} length
+ * @returns {string}
+ */
+function generateRandomString(length) {
+    let randomString = "";
+
+    for (let i = 0; i < length; i++) {
+        randomString += getRandomAlphanum();
+    }
+
+    return randomString;
+}
+exports.generateRandomString = generateRandomString;
+
+  return exports;
+})());
+const CODEC = ((function(){
+  const exports = {};
+  /**
+ * Initialize the codec with the provided cryptoEngine - this return functions to encode and decode messages.
+ *
+ * @param cryptoEngine - the engine to use for encryption / decryption
+ */
+function init(cryptoEngine) {
+    const exports = {};
+
+    /**
+     * Top-level function for encoding a message.
+     * Includes password hashing, encryption, and signing.
+     *
+     * @param {string} msg
+     * @param {string} password
+     * @param {string} salt
+     *
+     * @returns {string} The encoded text
+     */
+    async function encode(msg, password, salt) {
+        const hashedPassword = await cryptoEngine.hashPassword(password, salt);
+
+        const encrypted = await cryptoEngine.encrypt(msg, hashedPassword);
+
+        // we use the hashed password in the HMAC because this is effectively what will be used a password (so we can store
+        // it in localStorage safely, we don't use the clear text password)
+        const hmac = await cryptoEngine.signMessage(hashedPassword, encrypted);
+
+        return hmac + encrypted;
+    }
+    exports.encode = encode;
+
+    /**
+     * Encode using a password that has already been hashed. This is useful to encode multiple messages in a row, that way
+     * we don't need to hash the password multiple times.
+     *
+     * @param {string} msg
+     * @param {string} hashedPassword
+     *
+     * @returns {string} The encoded text
+     */
+    async function encodeWithHashedPassword(msg, hashedPassword) {
+        const encrypted = await cryptoEngine.encrypt(msg, hashedPassword);
+
+        // we use the hashed password in the HMAC because this is effectively what will be used a password (so we can store
+        // it in localStorage safely, we don't use the clear text password)
+        const hmac = await cryptoEngine.signMessage(hashedPassword, encrypted);
+
+        return hmac + encrypted;
+    }
+    exports.encodeWithHashedPassword = encodeWithHashedPassword;
+
+    /**
+     * Top-level function for decoding a message.
+     * Includes signature check and decryption.
+     *
+     * @param {string} signedMsg
+     * @param {string} hashedPassword
+     * @param {string} salt
+     * @param {int} backwardCompatibleAttempt
+     * @param {string} originalPassword
+     *
+     * @returns {Object} {success: true, decoded: string} | {success: false, message: string}
+     */
+    async function decode(signedMsg, hashedPassword, salt, backwardCompatibleAttempt = 0, originalPassword = "") {
+        const encryptedHMAC = signedMsg.substring(0, 64);
+        const encryptedMsg = signedMsg.substring(64);
+        const decryptedHMAC = await cryptoEngine.signMessage(hashedPassword, encryptedMsg);
+
+        if (decryptedHMAC !== encryptedHMAC) {
+            // we have been raising the number of iterations in the hashing algorithm multiple times, so to support the old
+            // remember-me/autodecrypt links we need to try bringing the old hashes up to speed.
+            originalPassword = originalPassword || hashedPassword;
+            if (backwardCompatibleAttempt === 0) {
+                const updatedHashedPassword = await cryptoEngine.hashThirdRound(originalPassword, salt);
+
+                return decode(signedMsg, updatedHashedPassword, salt, backwardCompatibleAttempt + 1, originalPassword);
+            }
+            if (backwardCompatibleAttempt === 1) {
+                let updatedHashedPassword = await cryptoEngine.hashSecondRound(originalPassword, salt);
+                updatedHashedPassword = await cryptoEngine.hashThirdRound(updatedHashedPassword, salt);
+
+                return decode(signedMsg, updatedHashedPassword, salt, backwardCompatibleAttempt + 1, originalPassword);
+            }
+
+            return { success: false, message: "Signature mismatch" };
+        }
+
+        return {
+            success: true,
+            decoded: await cryptoEngine.decrypt(encryptedMsg, hashedPassword),
+        };
+    }
+    exports.decode = decode;
+
+    return exports;
+}
+exports.init = init;
+
+  return exports;
+})());
+const SALT = "d687f125998f275279e6f532424420ea";
+const ERR = 'كلمة السر مش صح… جربي تاني يا مونتي';
+const PNAMES = ['core.bin'];
+const TOTAL = 204608;
+function status(t){ const el = document.getElementById('dl'); if (el) el.textContent = t; }
+function bytesToHex(bytes){
+  const parts = [];
+  for (let i = 0; i < bytes.length; i += 65536){
+    const end = Math.min(i + 65536, bytes.length); let s = '';
+    for (let j = i; j < end; j++) s += bytes[j].toString(16).padStart(2, '0');
+    parts.push(s);
+  }
+  return parts.join('');
+}
+async function fetchAll(){
+  const chunks = []; let got = 0;
+  for (let n = 0; n < PNAMES.length; n++){
+    const resp = await fetch(PNAMES[n]);
+    const reader = resp.body.getReader();
+    while (true){
+      const r = await reader.read(); if (r.done) break;
+      chunks.push(r.value); got += r.value.length;
+      status('بيحمّل المفاجأة… ' + Math.min(99, Math.round(got / TOTAL * 100)) + '٪');
+    }
+  }
+  const all = new Uint8Array(got); let off = 0;
+  for (const c of chunks){ all.set(c, off); off += c.length; }
+  return all;
+}
+window.addEventListener('DOMContentLoaded', function(){
+  document.getElementById('staticrypt_loading').classList.add('hidden');
+  document.getElementById('staticrypt_content').classList.remove('hidden');
+  const form = document.getElementById('staticrypt-form');
+  const p = document.createElement('p');
+  p.id = 'dl'; p.style.cssText = 'color:#e4cff5;font-size:14px;min-height:20px;margin:12px 0 0;';
+  form.appendChild(p);
+  const pw = document.getElementById('staticrypt-password');
+  const toggle = document.querySelector('.staticrypt-toggle-password-visibility');
+  if (toggle) toggle.addEventListener('click', function(){ pw.type = pw.type === 'password' ? 'text' : 'password'; });
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    const btn = form.querySelector('.staticrypt-decrypt-button');
+    btn.disabled = true; status('بيفك التشفير…');
+    try {
+      const hashed = await CE.hashPassword(pw.value, SALT);
+      try{window.__mk = hashed;}catch(e){}
+      status('بيحمّل المفاجأة…');
+      const all = await fetchAll();
+      status('بيجهّز المفاجأة…');
+      const hex = bytesToHex(all);
+      const dec = await CODEC.init(CE).decode(hex, hashed, SALT);
+      if (dec.success){
+        // ===== Site patch (2026-12-06) =====
+        // 1) Song changed from «بالأحلام» (ناصيف زيتون) to «تملي معاك» (عمرو دياب).
+        // 2) Countdown numbers were transparent gradient-clipped text and came out
+        //    invisible on some phones, so they are now a solid bright color.
+        // Applied to the decrypted HTML so the encrypted payload stays untouched.
+        var PATCH_CSS = '<style id="site-patch-20261129">' +
+          '.cd-num{background-image:none!important;background-clip:border-box!important;' +
+          '-webkit-background-clip:border-box!important;color:#ffe9f4!important;' +
+          '-webkit-text-fill-color:#ffe9f4!important;' +
+          'text-shadow:0 0 16px rgba(255,143,184,.55),0 0 34px rgba(255,143,184,.28)!important;}' +
+          '.cd-label{color:#f3e2fb!important;}' +
+          '</style>';
+        // ===== Peony decoration (2026-12-12) =====
+        // 1) One peony bloom in each top corner, faded into the background.
+        // 2) A hairline petal divider between sections.
+        // 3) A very light peony wash behind the "كلامي ليكي" card.
+        // 4) Ten small petals drifting down the screen, CSS only.
+        // The three images are served from this same folder (corner-r.webp,
+        // corner-l.webp, petal-divider.svg). Applied here so the encrypted
+        // payload, the URL and the password stay untouched.
+        var PEONY_CSS = `<style id="peony-20261212">
+/* ===== Peony decoration (added 2026-12-12) ===== */
+/* A soft peony accent at the top corners, a hairline petal divider between
+   sections, and a very light peony wash behind the "كلامي ليكي" card. */
+
+.wrap{position:relative;}
+
+.wrap::before,
+.wrap::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  pointer-events:none;
+  background-repeat:no-repeat;
+  background-size:100% 100%;
+  filter:drop-shadow(0 10px 20px rgba(24,6,20,.32));
+}
+.wrap::before{
+  top:0;
+  right:0;
+  width:min(39vw,148px);
+  height:min(39vw,148px);
+  background-image:url(corner-r.webp);
+  background-position:100% 0;
+  opacity:.92;
+}
+.wrap::after{
+  top:120px;
+  left:0;
+  width:min(30vw,116px);
+  height:min(30vw,116px);
+  background-image:url(corner-l.webp);
+  background-position:0 0;
+  opacity:.45;
+}
+
+/* hairline divider with a small peony petal cluster, between sections */
+.wrap > section{position:relative;}
+.wrap > section + section::before{
+  content:"";
+  display:block;
+  width:100%;
+  max-width:430px;
+  height:34px;
+  margin:42px auto 0;
+  background-image:url(petal-divider.svg),linear-gradient(90deg,rgba(255,143,184,0) 0%,rgba(255,143,184,.45) 30%,rgba(217,160,232,.45) 70%,rgba(217,160,232,0) 100%);
+  background-repeat:no-repeat,no-repeat;
+  background-position:center center,center center;
+  background-size:34px 24px,100% 1px;
+}
+
+/* very light peony wash behind the quote card */
+.quote{position:relative;isolation:isolate;overflow:hidden;}
+.quote::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  right:-14px;
+  bottom:-26px;
+  width:186px;
+  height:186px;
+  background:url(corner-r.webp) 100% 100%/100% 100% no-repeat;
+  opacity:.32;
+  mix-blend-mode:screen;
+  -webkit-mask-image:radial-gradient(circle at 78% 78%,#000 0%,rgba(0,0,0,.55) 46%,rgba(0,0,0,0) 76%);
+  mask-image:radial-gradient(circle at 78% 78%,#000 0%,rgba(0,0,0,.55) 46%,rgba(0,0,0,0) 76%);
+  pointer-events:none;
+}
+
+/* ===== slowly falling peony petals (added 2026-12-12) ===== */
+/* Ten petals, one CSS animation each, transform only (no JS, no timers,
+   nothing repainted per frame). Hidden entirely for prefers-reduced-motion. */
+.petals{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;contain:strict;}
+.petals i{
+  position:absolute;
+  top:0;
+  width:13px;height:13px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23ffe3ef'/><stop offset='1' stop-color='%23ff9dc4'/></linearGradient></defs><path d='M12 2C17.2 7.2 18.6 15.2 12 22C5.4 15.2 6.8 7.2 12 2Z' fill='url(%23g)'/></svg>") center/contain no-repeat;
+  opacity:var(--o,.6);
+  will-change:transform;
+  animation:petalFall var(--t,20s) linear infinite;
+  animation-delay:calc(var(--d,0s) - var(--shift,0s));
+}
+@keyframes petalFall2{
+  0%{transform:translate3d(0,-9vh,0) rotate(20deg);}
+  20%{transform:translate3d(-18px,16vh,0) rotate(-40deg);}
+  45%{transform:translate3d(14px,44vh,0) rotate(60deg);}
+  70%{transform:translate3d(-16px,74vh,0) rotate(150deg);}
+  100%{transform:translate3d(10px,110vh,0) rotate(240deg);}
+}
+@keyframes petalFall{
+  0%{transform:translate3d(0,-9vh,0) rotate(0deg);}
+  25%{transform:translate3d(16px,20vh,0) rotate(80deg);}
+  50%{transform:translate3d(-12px,50vh,0) rotate(170deg);}
+  75%{transform:translate3d(14px,78vh,0) rotate(260deg);}
+  100%{transform:translate3d(-4px,110vh,0) rotate(350deg);}
+}
+.petals i:nth-child(1){left:4%;--t:19s;--d:-2s;--o:.55;width:12px;height:12px;}
+.petals i:nth-child(2){left:15%;--t:24s;--d:-13s;--o:.45;width:10px;height:10px;}
+.petals i:nth-child(3){left:26%;--t:21s;--d:-7s;--o:.65;width:14px;height:14px;}
+.petals i:nth-child(4){left:37%;--t:26s;--d:-18s;--o:.4;width:10px;height:10px;}
+.petals i:nth-child(5){left:47%;--t:18s;--d:-4s;--o:.6;width:13px;height:13px;}
+.petals i:nth-child(6){left:57%;--t:23s;--d:-15s;--o:.5;width:11px;height:11px;}
+.petals i:nth-child(7){left:67%;--t:20s;--d:-9s;--o:.7;width:14px;height:14px;}
+.petals i:nth-child(8){left:76%;--t:25s;--d:-21s;--o:.42;width:10px;height:10px;}
+.petals i:nth-child(9){left:86%;--t:17s;--d:-6s;--o:.6;width:12px;height:12px;}
+.petals i:nth-child(10){left:95%;--t:22s;--d:-11s;--o:.5;width:13px;height:13px;}
+.petals i:nth-child(even){animation-name:petalFall2;}
+@media (prefers-reduced-motion:reduce){
+  .petals{display:none;}
+}
+</style>`;
+        var PETALS_HTML = '<div class="petals" aria-hidden="true">' + '<i></i>'.repeat(10) + '</div>';
+        var page = dec.decoded
+          .replace('<body>', '<body>' + PETALS_HTML)
+          .split("n.toLocaleString('ar-EG',{useGrouping:false})").join('String(n)')
+          .split("dEl.textContent='٠'; hEl.textContent='٠'; mEl.textContent='٠'; sEl.textContent='٠';").join("dEl.textContent='0'; hEl.textContent='0'; mEl.textContent='0'; sEl.textContent='0';")
+          .split('NofWNvNU6Gk').join('EgmXTmj62ic')
+          .split('بالأحلام').join('تملي معاك')
+          .split('ناصيف زيتون').join('عمرو دياب')
+          .split('https://open.spotify.com/track/2p6TxDI6Slpp69ZZxsCvqV').join('https://open.spotify.com/track/6TYFcqqQVQPb3YsgfRhvqs')
+          .split('https://music.apple.com/us/song/bel-ahlam/1644864630').join('https://music.apple.com/eg/song/tamly-maak/880940097')
+          .replace('</head>', PATCH_CSS + PEONY_CSS + '</head>');
+        document.open(); document.write(page); document.close();
+      } else {
+        status(ERR); btn.disabled = false; pw.value = ''; pw.focus();
+      }
+    } catch (err){ status('حصلت مشكلة في التحميل… جربي تاني'); btn.disabled = false; }
+  });
+});
+</script>
+    </body>
+</html>
