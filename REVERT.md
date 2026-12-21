@@ -1,5 +1,11 @@
 # Revert points
 
+## 0000. Back to the site before the new photo replaced the duplicate crop
+
+That is commit `d23f8cf`, tagged `pre-photo-d23f8cf`: the deck still had the tighter crop of the same standing photo (5 cards, the fourth photo of that day).
+
+    git push --force origin pre-photo-d23f8cf:main
+
 ## 000. Back to the site before the birthday scene and حكايتنا in the pre-birthday path
 
 That is commit `152f601`, tagged `pre-bday-152f601`.
