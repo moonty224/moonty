@@ -1,5 +1,11 @@
 # Revert points
 
+## 000. Back to the site before the birthday scene and حكايتنا in the pre-birthday path
+
+That is commit `152f601`, tagged `pre-bday-152f601`.
+
+    git push --force origin pre-bday-152f601:main
+
 ## 00. Back to the site before the empty slots were cleared
 
 That is commit `8d96999`, tagged `pre-notes-8d96999` (the slots still carried the notes to him).
