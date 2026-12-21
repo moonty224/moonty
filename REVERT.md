@@ -1,5 +1,11 @@
 # Revert points
 
+## 00000. Back to the site before the page grid photo was swapped
+
+That is commit `6dc2158`, tagged `pre-gridphoto-6dc2158`: the page's own photo grid still showed the tighter crop instead of the new photo.
+
+    git push --force origin pre-gridphoto-6dc2158:main
+
 ## 0000. Back to the site before the new photo replaced the duplicate crop
 
 That is commit `d23f8cf`, tagged `pre-photo-d23f8cf`: the deck still had the tighter crop of the same standing photo (5 cards, the fourth photo of that day).
