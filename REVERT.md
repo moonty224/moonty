@@ -1,5 +1,11 @@
 # Revert points
 
+## 000000000. Back to the title in the Arabic family
+
+That is commit `7f9fa7d`, tagged `pre-script-7f9fa7d`: the title above his message read "Missed you so much" in the site's Arabic typeface, with no Latin face of its own.
+
+    git push --force origin pre-script-7f9fa7d:main
+
 ## 00000000. Back to the site with the earlier title words
 
 That is commit `bc8ae7b`, tagged `pre-title2-bc8ae7b`: the title above his message read "I miss you".
