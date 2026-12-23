@@ -1,5 +1,11 @@
 # Revert points
 
+## 00000000. Back to the site with the earlier title words
+
+That is commit `bc8ae7b`, tagged `pre-title2-bc8ae7b`: the title above his message read "I miss you".
+
+    git push --force origin pre-title2-bc8ae7b:main
+
 ## 0000000. Back to the site before the title went above his message
 
 That is commit `cc99a36`, tagged `pre-title-cc99a36`: his message card sat alone, with no "I miss you" above it.
