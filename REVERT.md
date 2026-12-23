@@ -1,5 +1,11 @@
 # Revert points
 
+## 000000. Back to the site before his own message went into the second card
+
+That is commit `965affa`, tagged `pre-msg-965affa`: the second card was still the empty ruled card.
+
+    git push --force origin pre-msg-965affa:main
+
 ## 00000. Back to the site before the page grid photo was swapped
 
 That is commit `6dc2158`, tagged `pre-gridphoto-6dc2158`: the page's own photo grid still showed the tighter crop instead of the new photo.
