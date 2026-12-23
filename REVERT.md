@@ -1,5 +1,11 @@
 # Revert points
 
+## 0000000. Back to the site before the title went above his message
+
+That is commit `cc99a36`, tagged `pre-title-cc99a36`: his message card sat alone, with no "I miss you" above it.
+
+    git push --force origin pre-title-cc99a36:main
+
 ## 000000. Back to the site before his own message went into the second card
 
 That is commit `965affa`, tagged `pre-msg-965affa`: the second card was still the empty ruled card.
