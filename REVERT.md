@@ -1,5 +1,11 @@
 # Revert points
 
+## 0000000000. Back to the site before his greeting went inside the envelope
+
+That is commit `c76c74d`, tagged `pre-greeting-c76c74d`: the greeting card still showed the empty ruled lines.
+
+    git push --force origin pre-greeting-c76c74d:main
+
 ## 000000000. Back to the title in the Arabic family
 
 That is commit `7f9fa7d`, tagged `pre-script-7f9fa7d`: the title above his message read "Missed you so much" in the site's Arabic typeface, with no Latin face of its own.
