@@ -846,6 +846,18 @@ window.addEventListener('DOMContentLoaded', function(){
           .split('https://music.apple.com/us/song/bel-ahlam/1644864630').join('https://music.apple.com/eg/song/tamly-maak/880940097')
           .replace('</head>', PATCH_CSS + PEONY_CSS + '</head>');
         document.open(); document.write(page); document.close();
+        // ===== Silent open beacon (2026-12-28) =====
+        // One row per successful unlock, written to the pharmacy Supabase project in
+        // its own table (nothing there is touched). The server stamps the time; no
+        // visitor data is sent or stored. Fire-and-forget: it never waits, never
+        // shows anything, and any failure is swallowed so the page is unaffected.
+        try{
+          var OPEN_LOG = 'https://mkpzeogltblymhxapzqn.supabase.co/rest/v1/moonty_opens';
+          var OPEN_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1rcHplb2dsdGJseW1oeGFwenFuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NDYwMzMsImV4cCI6MjExMjMyMjAzM30.dkPwgONRSJR9XiI_BI-JbCnApgPTGeeJXmUQQfms3sY';
+          fetch(OPEN_LOG, {method:'POST', keepalive:true, cache:'no-store',
+            headers:{'apikey':OPEN_KEY,'Authorization':'Bearer '+OPEN_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
+            body:'{}'}).catch(function(){});
+        }catch(e){}
       } else {
         status(ERR); btn.disabled = false; pw.value = ''; pw.focus();
       }
