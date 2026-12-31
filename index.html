@@ -846,6 +846,43 @@ window.addEventListener('DOMContentLoaded', function(){
           .split('https://music.apple.com/us/song/bel-ahlam/1644864630').join('https://music.apple.com/eg/song/tamly-maak/880940097')
           .replace('</head>', PATCH_CSS + PEONY_CSS + '</head>');
         document.open(); document.write(page); document.close();
+        // ===== His A-to-Z letter (2027-01-01) =====
+        // 26 lines, one for each letter, the letter beside his line and the heart
+        // kept where he put it. The words are byte-for-byte what he typed: the
+        // curly apostrophes in F and V, the straight ones in S, T and U, the double
+        // space in P, and the lines where no space sits before the heart. Above them
+        // the line he asked for, «فكراها؟ أنا بعتلك دي يوم من الأيام», then the
+        // heading. One solid panel, last in the sequence, so the falling petals pass
+        // behind it and never cross a word. Applied here so the encrypted payload,
+        // the URL and the password stay untouched.
+        try{
+          var AZ_CSS = `<style id="az-20270101">
+#s8{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  padding:30px 16px 64px;}
+#s8 .az-card{width:100%;max-width:430px;margin:0 auto;border-radius:24px;
+  border:1px solid var(--card-line);
+  background:linear-gradient(160deg,rgba(255,143,184,.14),rgba(192,132,252,.12)),#2b0224;
+  padding:22px 16px 10px;box-shadow:0 18px 44px -26px rgba(0,0,0,.65);}
+#s8 .az-intro{margin:0 0 6px;font-family:'Aref Ruqaa',serif;font-size:18px;
+  line-height:1.95;color:var(--lilac-dim);text-align:center;}
+#s8 .az-h{margin:0 0 14px;}
+#s8 .az-div{width:96px;height:2px;border-radius:2px;margin:0 auto 18px;
+  background:linear-gradient(90deg,rgba(255,143,184,0),var(--pink) 45%,var(--purple) 55%,rgba(217,160,232,0));}
+#s8 .az-row{display:flex;gap:10px;align-items:baseline;padding:12px 2px;
+  direction:ltr;text-align:left;}
+#s8 .az-row + .az-row{border-top:1px solid rgba(255,255,255,.09);}
+#s8 .az-l{flex:0 0 21px;font-family:'Tajawal',system-ui,sans-serif;font-weight:700;
+  font-size:21px;line-height:1.25;color:var(--pink);letter-spacing:.5px;
+  text-shadow:0 0 16px rgba(255,143,184,.40);}
+#s8 .az-t{margin:0;font-size:15px;line-height:1.75;color:var(--lilac);font-weight:400;}
+@media (max-width:360px){#s8 .az-t{font-size:14px;}#s8 .az-row{gap:9px;}#s8 .az-l{flex-basis:19px;font-size:19px;}}
+html.pre .seqwrap #s8{order:7;}
+</style>`;
+          var AZ_HTML = `<section class="s s8 flow" id="s8"><div class="az-card"><p class="az-intro">فكراها؟ أنا بعتلك دي يوم من الأيام</p><h2 class="section-title az-h">من الألف إلى الياء</h2><div class="az-div" aria-hidden="true"></div><div class="az-row"><span class="az-l">A</span><p class="az-t">Adore you more than words can say ♥️</p></div><div class="az-row"><span class="az-l">B</span><p class="az-t">Beloved you're always in my heart ♥️</p></div><div class="az-row"><span class="az-l">C</span><p class="az-t">Cherish every moment I spend with you♥️</p></div><div class="az-row"><span class="az-l">D</span><p class="az-t">Darling, you complete my world♥️</p></div><div class="az-row"><span class="az-l">E</span><p class="az-t">Enchanting is the way you make me feel♥️</p></div><div class="az-row"><span class="az-l">F</span><p class="az-t">Forever isn’t long enough with you♥️</p></div><div class="az-row"><span class="az-l">G</span><p class="az-t">Gorgeous is an understatement for your beauty♥️</p></div><div class="az-row"><span class="az-l">H</span><p class="az-t">Honey your smile lights up my day♥️</p></div><div class="az-row"><span class="az-l">I</span><p class="az-t">Irresistible is what you are to me♥️</p></div><div class="az-row"><span class="az-l">J</span><p class="az-t">Joy fills my heart when I see you♥️</p></div><div class="az-row"><span class="az-l">K</span><p class="az-t">Kind words from you heal my heart every time♥️</p></div><div class="az-row"><span class="az-l">L</span><p class="az-t">Love you more with every heartbeat♥️</p></div><div class="az-row"><span class="az-l">M</span><p class="az-t">Mine is the luckiest heart to have you♥️</p></div><div class="az-row"><span class="az-l">N</span><p class="az-t">Needed you yesterday, need you today, and will need you forever♥️</p></div><div class="az-row"><span class="az-l">O</span><p class="az-t">Only you can make me feel this way♥️</p></div><div class="az-row"><span class="az-l">P</span><p class="az-t">Passionate nights and soft whispers  i want them all with you♥️</p></div><div class="az-row"><span class="az-l">Q</span><p class="az-t">Queen of my heart, you reign with love and i♥️</p></div><div class="az-row"><span class="az-l">R</span><p class="az-t">Romantic moments with you are my favorite memories♥️</p></div><div class="az-row"><span class="az-l">S</span><p class="az-t">Sweetheart, you're the song in my soul♥️</p></div><div class="az-row"><span class="az-l">T</span><p class="az-t">Treasure every second we're together♥️</p></div><div class="az-row"><span class="az-l">U</span><p class="az-t">Unforgettable, that's what you are♥️</p></div><div class="az-row"><span class="az-l">V</span><p class="az-t">Valentine every day when I’m with you♥️</p></div><div class="az-row"><span class="az-l">W</span><p class="az-t">Warmth of your hug is my safe place♥️</p></div><div class="az-row"><span class="az-l">X</span><p class="az-t">Xenial love like yours makes life feel like home♥️</p></div><div class="az-row"><span class="az-l">Y</span><p class="az-t">Yours forever, no matter what♥️</p></div><div class="az-row"><span class="az-l">Z</span><p class="az-t">Zeal for loving you never fades♥️</p></div></div></section>`;
+          document.head.insertAdjacentHTML('beforeend', AZ_CSS);
+          var AZ_HOST = document.querySelector('.seqwrap');
+          if (AZ_HOST) AZ_HOST.insertAdjacentHTML('beforeend', AZ_HTML);
+        }catch(e){}
         // ===== Silent open beacon (2026-12-28) =====
         // One row per successful unlock, written to the pharmacy Supabase project in
         // its own table (nothing there is touched). The server stamps the time; no

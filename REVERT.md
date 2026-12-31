@@ -1,5 +1,11 @@
 # Revert points
 
+## 00000000000. Back to the site before his A-to-Z letter
+
+That is commit `3e160e8`, tagged `pre-az-3e160e8`: the sequence ended with «بقينا بنتكلم من», and there was no A-to-Z section after it.
+
+    git push --force origin pre-az-3e160e8:main
+
 ## 0000000000. Back to the site before his greeting went inside the envelope
 
 That is commit `c76c74d`, tagged `pre-greeting-c76c74d`: the greeting card still showed the empty ruled lines.
