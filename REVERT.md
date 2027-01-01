@@ -1,5 +1,11 @@
 # Revert points
 
+## 000000000000. Back to the letter with the Arabic heading, visible before the birthday
+
+That is commit `e478ecd`, tagged `pre-azhead-e478ecd`: the A-to-Z section had the heading «من الألف إلى الياء» and was visible to anyone with the password, before the 3rd.
+
+    git push --force origin pre-azhead-e478ecd:main
+
 ## 00000000000. Back to the site before his A-to-Z letter
 
 That is commit `3e160e8`, tagged `pre-az-3e160e8`: the sequence ended with «بقينا بنتكلم من», and there was no A-to-Z section after it.
